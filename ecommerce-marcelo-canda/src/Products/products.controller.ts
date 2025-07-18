@@ -1,32 +1,60 @@
-import { Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ProductsService } from './products.service';
+import { AuthGuard } from 'src/Auth/auth.guard';
+import { Product } from './entities/Product.entity';
+import { CreateProductDto } from './dto/products.DTO';
+import { ProductsDbService } from './productsDB.service';
 
 @Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(
+    private readonly productsService: ProductsService,
+    private readonly productsDbService: ProductsDbService,
+  ) {}
+
+  @Get('seeder')
+  seeder() {
+    return this.productsDbService.seeder();
+  }
 
   @Get()
-  getProducts() {
-    return this.productsService.getProducts();
+  getProducts(@Query('page') page: string, @Query('limit') limit: string) {
+    if (limit && page) {
+      return this.productsService.getProducts(+page, +limit);
+    }
+    return this.productsDbService.getProducts();
   }
 
   @Get(':id')
-  getProductById() {
-    return this.productsService.getProductById(1);
+  getProductById(@Param('id') id: string) {
+    return this.productsDbService.getProductById(id);
   }
 
   @Post()
-  createProduct() {
-    return this.productsService.createProduct({});
+  @UseGuards(AuthGuard)
+  createProduct(@Body() product: CreateProductDto) {
+    return this.productsDbService.saveProduct(product);
   }
 
   @Put(':id')
-  updateProduct() {
-    return this.productsService.updateProduct(1, {});
+  @UseGuards(AuthGuard)
+  updateProduct(@Body() product: Partial<Product>, @Param('id') id: string) {
+    return this.productsDbService.updateProduct(id, product);
   }
 
   @Delete(':id')
-  deleteProduct() {
-    return this.productsService.deleteProduct(1);
+  @UseGuards(AuthGuard)
+  deleteProduct(@Param('id') id: string) {
+    return this.productsDbService.deleteProduct(id);
   }
 }

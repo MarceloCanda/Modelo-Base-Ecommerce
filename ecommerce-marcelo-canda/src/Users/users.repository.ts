@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from '../dto/usersDTO';
+import { CreateUserDto } from './dto/usersDTO';
 
 export interface User {
   id: number;
@@ -77,21 +77,22 @@ export class UsersRepository {
 
   async createUser(user: CreateUserDto) {
     const newUser: User = {
-      id: this.users.length + 1,
+      id: this.users[this.users.length - 1].id + 1,
       ...user,
     };
 
-    this.users.push();
-    return user;
+    this.users.push(newUser);
+
+    return newUser;
   }
 
-  async updateUser(id: number, user: any) {
-    const index = this.users.findIndex((u) => u.id === id);
+  async updateUser(id: number, user: Partial<User>) {
+    const index = this.users.findIndex((user) => user.id === id);
     if (index !== -1) {
       this.users[index] = { ...this.users[index], ...user };
       return this.users[index];
     }
-    return null;
+    return { message: 'User not found' };
   }
 
   async deleteUser(id: number) {

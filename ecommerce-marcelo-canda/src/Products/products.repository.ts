@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
+import { CreateProductDto } from './dto/products.DTO';
 
 export interface Product {
   id: number;
   name: string;
   description: string;
   price: number;
-  stock: boolean;
+  stock: number;
   imgUrl: string;
 }
 
@@ -18,7 +19,7 @@ export class ProductsRepository {
       description:
         'Shampoo con ingredientes naturales para todo tipo de cabello.',
       price: 100,
-      stock: true,
+      stock: 50,
       imgUrl: 'https://example.com/img/shampoo.jpg',
     },
     {
@@ -26,7 +27,7 @@ export class ProductsRepository {
       name: 'Cera para Cabello',
       description: 'Cera moldeadora con efecto mate y larga duración.',
       price: 150,
-      stock: true,
+      stock: 20,
       imgUrl: 'https://example.com/img/cera.jpg',
     },
     {
@@ -34,7 +35,7 @@ export class ProductsRepository {
       name: 'Peine de Madera',
       description: 'Peine antiestático hecho con madera natural.',
       price: 80,
-      stock: false,
+      stock: 0,
       imgUrl: 'https://example.com/img/peine.jpg',
     },
     {
@@ -42,7 +43,7 @@ export class ProductsRepository {
       name: 'Aceite para Barba',
       description: 'Aceite hidratante para barba con aroma a sándalo.',
       price: 120,
-      stock: true,
+      stock: 10,
       imgUrl: 'https://example.com/img/aceite-barba.jpg',
     },
     {
@@ -50,7 +51,7 @@ export class ProductsRepository {
       name: 'After Shave',
       description: 'Loción refrescante post afeitado con aloe vera.',
       price: 90,
-      stock: false,
+      stock: 0,
       imgUrl: 'https://example.com/img/aftershave.jpg',
     },
   ];
@@ -63,18 +64,24 @@ export class ProductsRepository {
     return this.products.find((product) => product.id === id);
   }
 
-  async createProduct(product: any) {
-    this.products.push(product);
-    return product;
+  async createProduct(product: CreateProductDto) {
+    const newProduct: Product = {
+      id: this.products[this.products.length - 1].id + 1,
+      ...product,
+    };
+
+    this.products.push(newProduct);
+
+    return newProduct;
   }
 
-  async updateProduct(id: number, product: any) {
-    const index = this.products.findIndex((p) => p.id === id);
+  async updateProduct(id: number, product: Partial<Product>) {
+    const index = this.products.findIndex((product) => product.id === id);
     if (index !== -1) {
       this.products[index] = { ...this.products[index], ...product };
       return this.products[index];
     }
-    return null;
+    return { message: 'Product not found' };
   }
 
   async deleteProduct(id: number) {

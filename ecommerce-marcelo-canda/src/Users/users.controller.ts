@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseUUIDPipe,
   Post,
   Put,
   Query,
@@ -11,9 +12,11 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/usersDTO';
-import { User } from './entities/User.entity';
 import { AuthGuard } from 'src/Auth/auth.guard';
 import { UsersDbService } from './usersDb.service';
+import { Roles } from 'src/Auth/decorators/roles.decorators';
+import { Role } from 'src/Auth/enum/roles.enum';
+import { RolesGuard } from 'src/Auth/roles.guard';
 
 @Controller('users')
 export class UsersController {
@@ -23,7 +26,8 @@ export class UsersController {
   ) {}
 
   @Get()
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   getUsers(@Query('page') page: string, @Query('limit') limit: string) {
     if (limit && page) {
       return this.usersService.getUsers(+page, +limit);
@@ -33,18 +37,13 @@ export class UsersController {
 
   @Get(':id')
   @UseGuards(AuthGuard)
-  getUserById(@Param('id') id: string) {
+  getUserById(@Param('id', ParseUUIDPipe) id: string) {
     return this.usersDbService.getUserById(id);
-  }
-
-  @Post()
-  createUser(@Body() user: CreateUserDto) {
-    return this.usersDbService.saveUser(user);
   }
 
   @Put(':id')
   @UseGuards(AuthGuard)
-  updateUser(@Body() user: Partial<User>, @Param('id') id: string) {
+  updateUser(@Body() user: CreateUserDto, @Param('id') id: string) {
     return this.usersDbService.updateUser(id, user);
   }
 

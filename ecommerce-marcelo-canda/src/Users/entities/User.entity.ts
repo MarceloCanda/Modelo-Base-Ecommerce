@@ -1,5 +1,11 @@
 import { Order } from 'src/Orders/entities/Order.entity';
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
 
 @Entity('users')
 export class User {
@@ -12,20 +18,26 @@ export class User {
   @Column({ type: 'varchar', length: 50, nullable: false })
   name: string;
 
-  @Column({ type: 'varchar', length: 20 })
+  @Column({ type: 'varchar', length: 100 })
   password: string;
 
   @Column({ type: 'text' })
   address: string;
 
   @Column({ type: 'int' })
-  phone: string;
+  phone: number;
 
   @Column({ type: 'varchar', length: 50, nullable: true })
   country?: string;
 
   @Column({ type: 'varchar', length: 50, nullable: true })
   city?: string;
+
+  @CreateDateColumn({ type: 'timestamp' })
+  createdAt?: Date;
+
+  @Column({ default: false })
+  isAdmin?: boolean;
 
   @OneToMany(() => Order, (order) => order.user)
   orders?: Order[];

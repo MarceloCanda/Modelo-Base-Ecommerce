@@ -7,7 +7,7 @@ export interface User {
   name: string;
   password: string;
   address: string;
-  phone: string;
+  phone: number;
   country?: string;
   city?: string;
 }
@@ -21,7 +21,7 @@ export class UsersRepository {
       name: 'Marcelo Canda',
       password: '123456',
       address: 'Av. Siempre Viva 123',
-      phone: '1234567890',
+      phone: 1234567890,
       country: 'Argentina',
       city: 'Buenos Aires',
     },
@@ -31,7 +31,7 @@ export class UsersRepository {
       name: 'Ana Torres',
       password: 'abcdef',
       address: 'Calle Falsa 456',
-      phone: '0987654321',
+      phone: 123546547,
       country: 'Argentina',
       city: 'Córdoba',
     },
@@ -41,7 +41,7 @@ export class UsersRepository {
       name: 'Luis Pérez',
       password: 'qwerty',
       address: 'Av. Libertador 789',
-      phone: '1122334455',
+      phone: 1122334455,
       country: 'Argentina',
       city: 'Rosario',
     },
@@ -51,7 +51,7 @@ export class UsersRepository {
       name: 'Carla Fernández',
       password: 'pass1234',
       address: 'San Martín 321',
-      phone: '2233445566',
+      phone: 2233445566,
       country: 'Argentina',
       city: 'Mendoza',
     },
@@ -61,7 +61,7 @@ export class UsersRepository {
       name: 'Diego López',
       password: 'contraseña',
       address: 'Mitre 654',
-      phone: '3344556677',
+      phone: 3344556677,
       country: 'Argentina',
       city: 'La Plata',
     },

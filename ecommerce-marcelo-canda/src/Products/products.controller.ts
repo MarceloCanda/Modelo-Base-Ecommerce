@@ -14,6 +14,9 @@ import { AuthGuard } from 'src/Auth/auth.guard';
 import { Product } from './entities/Product.entity';
 import { CreateProductDto } from './dto/products.DTO';
 import { ProductsDbService } from './productsDB.service';
+import { Roles } from 'src/Auth/decorators/roles.decorators';
+import { Role } from 'src/Auth/enum/roles.enum';
+import { RolesGuard } from 'src/Auth/roles.guard';
 
 @Controller('products')
 export class ProductsController {
@@ -41,13 +44,15 @@ export class ProductsController {
   }
 
   @Post()
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   createProduct(@Body() product: CreateProductDto) {
     return this.productsDbService.saveProduct(product);
   }
 
   @Put(':id')
-  @UseGuards(AuthGuard)
+  @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
   updateProduct(@Body() product: Partial<Product>, @Param('id') id: string) {
     return this.productsDbService.updateProduct(id, product);
   }

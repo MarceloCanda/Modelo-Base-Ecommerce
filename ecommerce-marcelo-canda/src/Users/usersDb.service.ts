@@ -10,15 +10,48 @@ export class UsersDbService {
   ) {}
 
   async getUsers(): Promise<User[]> {
-    return this.usersRepository.find();
+    return this.usersRepository.find({
+      select: [
+        'id',
+        'email',
+        'name',
+        'address',
+        'phone',
+        'country',
+        'city',
+        'createdAt',
+      ],
+      relations: ['orders'],
+    });
   }
 
-  async getUserById(id: string): Promise<User | null> {
-    return this.usersRepository.findOne({ where: { id } });
+  async getUserById(id: string): Promise<any> {
+    const user = await this.usersRepository.findOne({
+      where: { id },
+      relations: ['orders'],
+    });
+
+    if (!user) return null;
+
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      address: user.address,
+      phone: user.phone,
+      country: user.country,
+      city: user.city,
+      orders:
+        user.orders?.map((order) => ({
+          id: order.id,
+          date: order.date,
+        })) || [],
+    };
   }
 
-  async saveUser(User: User) {
-    this.usersRepository.save(User);
+  async saveUser(user: User) {
+    const newUser = this.usersRepository.create(user);
+    return await this.usersRepository.save(newUser);
   }
 
   async updateUser(id: string, user: Partial<User>): Promise<User | null> {
@@ -28,5 +61,9 @@ export class UsersDbService {
 
   async deleteUser(id: string): Promise<void> {
     await this.usersRepository.delete(id);
+  }
+
+  async getUsersByEmail(email: string) {
+    return this.usersRepository.findOne({ where: { email } });
   }
 }

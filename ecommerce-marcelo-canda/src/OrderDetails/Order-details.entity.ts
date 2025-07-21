@@ -14,8 +14,8 @@ export class OrderDetails {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2 })
-  price: number;
+  @Column({ type: 'decimal', precision: 10, scale: 2, nullable: true })
+  total?: number;
 
   @OneToOne(() => Order, (order) => order.orderDetails)
   order: Order;

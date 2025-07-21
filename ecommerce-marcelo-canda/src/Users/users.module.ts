@@ -10,5 +10,6 @@ import { UsersDbService } from './usersDb.service';
   imports: [TypeOrmModule.forFeature([User])],
   providers: [UsersService, UsersDbService, UsersRepository],
   controllers: [UsersController],
+  exports: [UsersDbService],
 })
 export class UsersModule {}

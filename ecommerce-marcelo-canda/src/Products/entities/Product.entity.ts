@@ -4,7 +4,7 @@ import {
   Column,
   ManyToOne,
   ManyToMany,
-  JoinTable,
+  JoinColumn,
 } from 'typeorm';
 import { Categories } from '../../Category/entities/Category.entity';
 import { OrderDetails } from '../../OrderDetails/Order-details.entity';
@@ -35,6 +35,7 @@ export class Product {
   @ManyToOne(() => Categories, (category) => category.products, {
     eager: true,
   })
+  @JoinColumn({ name: 'category_id' })
   category?: Categories;
 
   @ManyToMany(() => OrderDetails, (orderDetails) => orderDetails.products)

@@ -1,24 +1,33 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
-import { Request } from 'express';
+import {
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { Observable } from 'rxjs';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
+  constructor(private readonly jwtService: JwtService) {}
   canActivate(
     context: ExecutionContext,
   ): boolean | Promise<boolean> | Observable<boolean> {
-    const request: Request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest();
+    const token = request.headers['authorization']?.split(' ')[1] ?? '';
 
-    const authorization = request.headers.authorization;
-
-    if (!authorization) return false;
-
-    const credentials = authorization.split(' ')[1];
-
-    const [email, password] = credentials.split(':');
-
-    if (!email || !password) return false;
-
-    return true;
+    if (!token) {
+      throw new UnauthorizedException('Bearer token not found');
+    }
+    try {
+      const secret = process.env.JWT_SECRET;
+      const payload = this.jwtService.verify(token, { secret });
+      payload.iat = new Date(payload.iat * 1000);
+      payload.exp = new Date(payload.exp * 1000);
+      request.user = payload;
+      return true;
+    } catch (err) {
+      throw new UnauthorizedException('Invalid Token');
+    }
   }
 }

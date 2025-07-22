@@ -5,6 +5,7 @@ import {
   Length,
   Matches,
   IsNumber,
+  IsEmpty,
 } from 'class-validator';
 
 import { Type } from 'class-transformer';
@@ -90,6 +91,6 @@ export class CreateUserDto {
   })
   city: string;
 
-  @IsNotEmpty()
+  @IsEmpty()
   isAdmin?: boolean;
 }

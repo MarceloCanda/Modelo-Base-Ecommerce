@@ -17,7 +17,9 @@ import { ProductsDbService } from './productsDB.service';
 import { Roles } from 'src/Auth/decorators/roles.decorators';
 import { Role } from 'src/Auth/enum/roles.enum';
 import { RolesGuard } from 'src/Auth/roles.guard';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('Products')
 @Controller('products')
 export class ProductsController {
   constructor(

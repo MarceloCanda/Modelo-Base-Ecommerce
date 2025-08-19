@@ -9,8 +9,8 @@ export class UsersDbService {
     @InjectRepository(User) private usersRepository: Repository<User>,
   ) {}
 
-  async getUsers(): Promise<User[]> {
-    return this.usersRepository.find({
+  async getUsers(page: number = 1, limit: number = 5): Promise<User[]> {
+    let users = await this.usersRepository.find({
       select: [
         'id',
         'email',
@@ -23,6 +23,10 @@ export class UsersDbService {
       ],
       relations: ['orders'],
     });
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+
+    return (users = users.slice(startIndex, endIndex));
   }
 
   async getUserById(id: string): Promise<any> {

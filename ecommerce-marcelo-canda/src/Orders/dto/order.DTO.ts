@@ -1,4 +1,3 @@
-// src/orders/dto/create-order.dto.ts
 import {
   IsUUID,
   IsNotEmpty,
@@ -8,14 +7,24 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { OrderProductDto } from './orderProduct.dto';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateOrderDto {
-  @IsNotEmpty({ message: 'El ID de usuario es obligatorio.' })
-  @IsUUID('4', { message: 'El ID de usuario debe ser un UUID válido.' })
+  @ApiProperty({
+    example: '7c82270d-11ca-41dd-97f5-4630d1556041',
+    description: 'UUID of the user placing the order',
+  })
+  @IsNotEmpty({ message: 'User ID is required.' })
+  @IsUUID('4', { message: 'User ID must be a valid UUID.' })
   userId: string;
 
-  @IsArray({ message: 'La lista de productos debe ser un arreglo.' })
-  @ArrayMinSize(1, { message: 'La orden debe contener al menos un producto.' })
+  @ApiProperty({
+    type: [OrderProductDto],
+    example: [{ id: 'ba50ccc9-1c86-4756-ab86-3835d22c03ba' }],
+    description: 'List of products to include in the order',
+  })
+  @IsArray({ message: 'Products must be an array.' })
+  @ArrayMinSize(1, { message: 'The order must contain at least one product.' })
   @ValidateNested({ each: true })
   @Type(() => OrderProductDto)
   products: OrderProductDto[];

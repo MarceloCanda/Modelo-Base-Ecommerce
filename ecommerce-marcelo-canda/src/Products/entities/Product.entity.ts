@@ -32,11 +32,9 @@ export class Product {
   })
   imgUrl: string;
 
-  @ManyToOne(() => Categories, (category) => category.products, {
-    eager: true,
-  })
+  @ManyToOne(() => Categories, (category) => category.products, { eager: true })
   @JoinColumn({ name: 'category_id' })
-  category?: Categories;
+  category: Categories;
 
   @ManyToMany(() => OrderDetails, (orderDetails) => orderDetails.products)
   orderDetails?: OrderDetails[];

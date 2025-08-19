@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsPositive,
   Min,
+  IsUUID,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
@@ -49,4 +50,12 @@ export class CreateProductDto {
     example: 'https://example.com/images/shaving-cream.jpg',
   })
   imgUrl: string;
+
+  @IsNotEmpty({ message: 'Category ID is required.' })
+  @IsUUID('4', { message: 'Category ID must be a valid UUID.' })
+  @ApiProperty({
+    description: 'UUID of the product category.',
+    example: '4781ec01-d206-4f34-900d-c4e840dd0ff4',
+  })
+  categoryId: string;
 }

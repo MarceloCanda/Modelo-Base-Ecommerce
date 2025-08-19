@@ -14,11 +14,19 @@ async function bootstrap() {
       'Esta es una API construida con NEST para ser empleada en la presentacion del modulo 4 de la especialidad Backend en la carrera Fullstack Developer de Henry  ',
     )
     .setVersion('1.0')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'jwt',
+    )
     .addTag('Auth')
     .addTag('Users')
-    .addTag('Products')
-    .addTag('Categories')
     .addTag('Orders')
+    .addTag('Categories')
+    .addTag('Products')
     .addTag('Files')
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);

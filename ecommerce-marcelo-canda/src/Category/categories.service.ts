@@ -3,6 +3,7 @@ import * as data from '../data.json';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Categories } from './entities/Category.entity';
 import { Repository } from 'typeorm';
+import { CreateCategoryDto } from './dto/CreateCategory.DTO';
 
 @Injectable()
 export class CategoriesService {
@@ -24,5 +25,9 @@ export class CategoriesService {
 
   async getCategories() {
     return this.categoriesRepository.find();
+  }
+
+  async saveCategories(category: Categories) {
+    return this.categoriesRepository.save(category);
   }
 }

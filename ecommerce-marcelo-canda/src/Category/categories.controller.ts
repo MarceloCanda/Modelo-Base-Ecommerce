@@ -1,7 +1,11 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { CategoriesService } from './categories.service';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CreateCategoryDto } from './dto/CreateCategory.DTO';
+import { Roles } from 'src/Auth/decorators/roles.decorators';
+import { Role } from 'src/Auth/enum/roles.enum';
+import { AuthGuard } from 'src/Auth/auth.guard';
+import { RolesGuard } from 'src/Auth/roles.guard';
 
 @ApiTags('Categories')
 @Controller('categories')
@@ -19,6 +23,9 @@ export class CategoriesController {
   }
 
   @Post()
+  @ApiBearerAuth('jwt')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.Admin)
   createCategory(@Body() category: CreateCategoryDto) {
     return this.categoriesService.saveCategories(category);
   }
